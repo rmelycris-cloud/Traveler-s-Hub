@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Traveler's Rest Hub – Igloo Glamping | Tanay, Rizal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Josefin+Sans:wght@200;300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1a3a2a;
+    --moss: #2d5a3d;
+    --sage: #7a9e7e;
+    --cream: #f5efe6;
+    --warm: #e8d5b7;
+    --gold: #c9993a;
+    --bark: #6b4c2a;
+    --mist: #d4e5da;
+    --charcoal: #1c2720;
+    --sand: #d4b896;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cormorant Garamond', serif;
+    background: var(--charcoal);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(26,58,42,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,153,58,0.3);
+    padding: 14px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--gold); letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--cream); font-weight: 300; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--mist); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-book {
+    background: var(--gold); color: var(--charcoal) !important;
+    padding: 8px 20px; font-weight: 600 !important;
+    border-radius: 2px;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(45,90,61,0.5) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(201,153,58,0.15) 0%, transparent 50%),
+      linear-gradient(160deg, #0d2218 0%, #1a3a2a 40%, #2d4a30 70%, #1c2720 100%);
+  }
+  /* SVG forest illustration */
+  .hero-forest {
+    position: absolute; bottom: 0; width: 100%; height: 50%;
+    opacity: 0.18;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; padding: 0 20px;
+    max-width: 900px;
+  }
+  .hero-badge {
+    display: inline-block;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.68rem; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold); border: 1px solid rgba(201,153,58,0.4);
+    padding: 6px 20px; margin-bottom: 28px;
+    animation: fadeDown 1s ease both;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900; line-height: 0.95;
+    color: var(--cream); margin-bottom: 8px;
+    animation: fadeDown 1s ease 0.2s both;
+  }
+  .hero-title em { color: var(--gold); font-style: italic; }
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    font-style: italic; color: var(--mist);
+    margin: 20px 0 40px;
+    animation: fadeDown 1s ease 0.4s both;
+  }
+  .hero-btns {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    animation: fadeDown 1s ease 0.6s both;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--charcoal);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.82rem; font-weight: 600; letter-spacing: 3px;
+    text-transform: uppercase; padding: 16px 40px;
+    border: none; cursor: pointer; border-radius: 2px;
+    transition: all 0.3s; text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: #e6b84a; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,153,58,0.4); }
+  .btn-outline {
+    background: transparent; color: var(--cream);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.82rem; font-weight: 400; letter-spacing: 3px;
+    text-transform: uppercase; padding: 15px 40px;
+    border: 1px solid rgba(245,239,230,0.5); cursor: pointer; border-radius: 2px;
+    transition: all 0.3s; text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  .hero-scroll {
+    position: absolute; bottom: 30px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.6rem; letter-spacing: 3px; color: var(--sage);
+    animation: bounce 2s infinite;
+  }
+  .hero-scroll::after {
+    content: ''; width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--sage), transparent);
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* SECTION STYLES */
+  section { padding: 100px 40px; }
+  .section-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before {
+    content: ''; width: 30px; height: 1px; background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700; line-height: 1.1;
+    color: var(--cream); margin-bottom: 20px;
+  }
+  .section-title em { color: var(--gold); font-style: italic; }
+  .section-sub {
+    font-size: 1.15rem; color: var(--mist); line-height: 1.8;
+    max-width: 600px;
+  }
+
+  /* ABOUT / UNIQUENESS */
+  .about { background: var(--charcoal); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center; max-width: 1200px; margin: 0 auto;
+  }
+  .about-features { margin-top: 40px; display: flex; flex-direction: column; gap: 24px; }
+  .about-feature {
+    display: flex; gap: 20px; align-items: flex-start;
+  }
+  .feature-icon {
+    width: 42px; height: 42px; min-width: 42px;
+    background: rgba(201,153,58,0.12); border: 1px solid rgba(201,153,58,0.3);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .feature-text h4 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 4px;
+  }
+  .feature-text p { color: var(--mist); font-size: 1rem; line-height: 1.6; }
+  .about-visual {
+    position: relative;
+  }
+  .igloo-showcase {
+    width: 100%; border-radius: 4px; overflow: hidden;
+    position: relative;
+  }
+
+  /* SVG Igloo illustrations */
+  .igloo-svg-wrap {
+    background: linear-gradient(135deg, #0d2218 0%, #1e4030 50%, #2d5a3d 100%);
+    padding: 30px; border-radius: 4px; position: relative; overflow: hidden;
+  }
+
+  /* TENTS GRID */
+  .tents { background: linear-gradient(to bottom, #1a2e22, var(--charcoal)); }
+  .tents-header { text-align: center; margin-bottom: 60px; }
+  .tents-header .section-label { justify-content: center; }
+  .tents-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 16px; max-width: 1300px; margin: 0 auto 40px;
+  }
+  .tent-card {
+    background: rgba(45,90,61,0.15);
+    border: 1px solid rgba(201,153,58,0.2);
+    border-radius: 4px; overflow: hidden;
+    transition: all 0.4s; cursor: pointer;
+    position: relative;
+  }
+  .tent-card:hover {
+    border-color: var(--gold); transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+  }
+  .tent-img {
+    width: 100%; height: 160px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tent-info { padding: 14px; }
+  .tent-name {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 4px;
+  }
+  .tent-desc { font-size: 0.88rem; color: var(--mist); line-height: 1.4; }
+  .tent-status {
+    position: absolute; top: 10px; right: 10px;
+    background: rgba(45,90,61,0.9); color: #6fcf97;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 20px;
+    border: 1px solid #6fcf97;
+  }
+
+  /* AMENITIES */
+  .amenities { background: #162a1e; }
+  .amenities-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 24px; max-width: 1200px; margin: 60px auto 0;
+  }
+  .amenity-card {
+    background: rgba(26,58,42,0.4);
+    border: 1px solid rgba(122,158,126,0.2);
+    padding: 28px 24px; border-radius: 4px; text-align: center;
+    transition: all 0.3s;
+  }
+  .amenity-card:hover { border-color: var(--gold); background: rgba(45,90,61,0.3); }
+  .amenity-icon { font-size: 2rem; margin-bottom: 14px; }
+  .amenity-card h4 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 8px;
+  }
+  .amenity-card p { color: var(--mist); font-size: 0.95rem; line-height: 1.5; }
+
+  /* RATES */
+  .rates { background: var(--charcoal); }
+  .rates-header { text-align: center; margin-bottom: 60px; }
+  .rates-header .section-label { justify-content: center; }
+  .rates-tabs {
+    display: flex; justify-content: center; gap: 4px;
+    margin-bottom: 40px;
+  }
+  .rate-tab {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;
+    padding: 10px 28px; cursor: pointer; border: 1px solid rgba(201,153,58,0.3);
+    background: transparent; color: var(--mist); transition: all 0.3s;
+  }
+  .rate-tab.active, .rate-tab:hover {
+    background: var(--gold); color: var(--charcoal); border-color: var(--gold);
+  }
+  .rates-table {
+    max-width: 900px; margin: 0 auto;
+    border: 1px solid rgba(201,153,58,0.2); border-radius: 4px; overflow: hidden;
+  }
+  .rate-row {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    border-bottom: 1px solid rgba(201,153,58,0.1);
+  }
+  .rate-row.header {
+    background: rgba(201,153,58,0.1);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .rate-row:last-child { border-bottom: none; }
+  .rate-cell { padding: 16px 20px; }
+  .rate-cell.label { color: var(--cream); font-size: 1rem; }
+  .rate-cell.price {
+    color: var(--gold); font-size: 1.1rem; font-weight: 600;
+    text-align: center;
+  }
+  .rate-note {
+    text-align: center; margin-top: 20px;
+    font-size: 0.9rem; color: var(--sage); font-style: italic;
+  }
+  .rates-info {
+    max-width: 900px; margin: 40px auto 0;
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+  }
+  .rates-info-card {
+    background: rgba(45,90,61,0.15); border: 1px solid rgba(122,158,126,0.2);
+    padding: 24px; border-radius: 4px;
+  }
+  .rates-info-card h4 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 10px;
+  }
+  .rates-info-card p { color: var(--mist); font-size: 0.95rem; line-height: 1.6; }
+
+  /* BOOKING FORM */
+  .booking { background: linear-gradient(135deg, #0d2218, #1a3a2a); }
+  .booking-header { text-align: center; margin-bottom: 60px; }
+  .booking-header .section-label { justify-content: center; }
+  .booking-container {
+    max-width: 900px; margin: 0 auto;
+    background: rgba(245,239,230,0.04);
+    border: 1px solid rgba(201,153,58,0.25);
+    border-radius: 6px; padding: 50px;
+  }
+  .booking-steps {
+    display: flex; justify-content: center; gap: 0;
+    margin-bottom: 50px;
+  }
+  .step {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--sage);
+  }
+  .step.active { color: var(--gold); }
+  .step-num {
+    width: 28px; height: 28px;
+    border: 1px solid currentColor; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+  }
+  .step-active .step-num { background: var(--gold); color: var(--charcoal); border-color: var(--gold); }
+  .step-line { width: 50px; height: 1px; background: rgba(201,153,58,0.3); margin: 0 10px; }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-group label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--sage);
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(122,158,126,0.3);
+    color: var(--cream); padding: 12px 16px;
+    font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+    border-radius: 2px; transition: border-color 0.3s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-group select option { background: #1a3a2a; }
+  .form-divider {
+    grid-column: 1 / -1;
+    border: none; border-top: 1px solid rgba(201,153,58,0.2);
+    margin: 10px 0;
+  }
+  .form-section-title {
+    grid-column: 1 / -1;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); padding-top: 10px;
+  }
+  .booking-summary {
+    grid-column: 1 / -1;
+    background: rgba(201,153,58,0.08);
+    border: 1px solid rgba(201,153,58,0.25);
+    border-radius: 4px; padding: 20px;
+    display: none;
+  }
+  .booking-summary h4 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px;
+  }
+  .summary-row {
+    display: flex; justify-content: space-between;
+    color: var(--mist); font-size: 0.95rem;
+    padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .summary-total {
+    display: flex; justify-content: space-between;
+    color: var(--cream); font-size: 1.1rem;
+    padding: 10px 0 0; font-weight: 600;
+  }
+  .form-submit { grid-column: 1 / -1; text-align: center; margin-top: 20px; }
+  .btn-submit {
+    background: var(--gold); color: var(--charcoal);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.82rem; font-weight: 600; letter-spacing: 3px;
+    text-transform: uppercase; padding: 18px 60px;
+    border: none; cursor: pointer; border-radius: 2px;
+    transition: all 0.3s; width: 100%;
+  }
+  .btn-submit:hover { background: #e6b84a; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,153,58,0.4); }
+  .refund-note {
+    grid-column: 1 / -1; text-align: center;
+    font-size: 0.9rem; color: var(--sage); font-style: italic; margin-top: 10px;
+  }
+
+  /* MISSION VISION */
+  .mission { background: #162a1e; }
+  .mv-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3px; max-width: 1100px; margin: 60px auto 0;
+  }
+  .mv-card {
+    padding: 60px 50px; position: relative; overflow: hidden;
+  }
+  .mv-card.m { background: var(--moss); }
+  .mv-card.v { background: var(--forest); }
+  .mv-card::before {
+    content: attr(data-label);
+    position: absolute; top: -20px; right: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem; font-weight: 900; color: rgba(255,255,255,0.04);
+    line-height: 1; pointer-events: none;
+  }
+  .mv-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.68rem; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+  }
+  .mv-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700;
+    color: var(--cream); margin-bottom: 20px;
+  }
+  .mv-card p { color: var(--mist); font-size: 1.05rem; line-height: 1.9; }
+
+  /* LOCATION */
+  .location { background: var(--charcoal); }
+  .location-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; max-width: 1200px; margin: 0 auto; align-items: start;
+  }
+  .location-info { padding-top: 20px; }
+  .info-block { margin-bottom: 30px; }
+  .info-block h4 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 8px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .info-block p, .info-block a {
+    color: var(--mist); font-size: 1rem; line-height: 1.7;
+    text-decoration: none;
+  }
+  .info-block a:hover { color: var(--gold); }
+  .map-placeholder {
+    background: linear-gradient(135deg, #1a3a2a, #0d2218);
+    border: 1px solid rgba(201,153,58,0.2);
+    border-radius: 4px; overflow: hidden; height: 400px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 16px;
+    position: relative;
+  }
+  .map-pin { font-size: 3rem; }
+  .map-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); text-align: center; padding: 0 20px;
+  }
+  .map-address { color: var(--mist); font-size: 0.9rem; text-align: center; }
+
+  /* POLICIES */
+  .policies-strip {
+    background: rgba(201,153,58,0.08);
+    border-top: 1px solid rgba(201,153,58,0.2);
+    border-bottom: 1px solid rgba(201,153,58,0.2);
+    padding: 50px 40px;
+  }
+  .policies-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 30px; max-width: 1200px; margin: 0 auto;
+  }
+  .policy-item { text-align: center; }
+  .policy-icon { font-size: 1.8rem; margin-bottom: 10px; }
+  .policy-item h4 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 6px;
+  }
+  .policy-item p { color: var(--mist); font-size: 0.9rem; line-height: 1.6; }
+
+  /* FOOTER */
+  footer {
+    background: #0a1a10;
+    padding: 60px 40px 30px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 50px; max-width: 1200px; margin: 0 auto 50px;
+  }
+  .footer-brand .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; color: var(--gold); font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px;
+  }
+  .footer-brand p { color: var(--sage); font-size: 0.95rem; line-height: 1.7; }
+  .footer-col h5 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 8px; }
+  .footer-col ul li a {
+    color: var(--sage); font-size: 0.9rem; text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-col ul li a:hover { color: var(--cream); }
+  .footer-bottom {
+    border-top: 1px solid rgba(122,158,126,0.15);
+    padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .footer-bottom p {
+    color: var(--sage); font-size: 0.85rem;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+    z-index: 200; display: none;
+    align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: #1a3a2a; border: 1px solid rgba(201,153,58,0.3);
+    border-radius: 6px; padding: 40px; max-width: 500px; width: 100%;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px;
+    background: none; border: none; color: var(--sage);
+    font-size: 1.4rem; cursor: pointer;
+  }
+  .modal h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; color: var(--cream); margin-bottom: 6px;
+  }
+  .modal-tent-num {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem; letter-spacing: 3px; color: var(--gold);
+    text-transform: uppercase; margin-bottom: 20px;
+  }
+  .modal-amenities {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 8px; margin-bottom: 24px;
+  }
+  .modal-amenity {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.9rem; color: var(--mist);
+  }
+  .modal-amenity::before { content: '✓'; color: var(--gold); font-size: 0.8rem; }
+  .modal-cap {
+    background: rgba(201,153,58,0.1); border: 1px solid rgba(201,153,58,0.3);
+    padding: 12px 16px; border-radius: 3px; margin-bottom: 24px;
+    font-size: 0.9rem; color: var(--mist); text-align: center;
+  }
+
+  /* SUCCESS MESSAGE */
+  .success-msg {
+    display: none; text-align: center; padding: 40px 20px;
+  }
+  .success-msg .checkmark { font-size: 4rem; margin-bottom: 16px; }
+  .success-msg h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: var(--cream); margin-bottom: 10px;
+  }
+  .success-msg p { color: var(--mist); font-size: 1rem; line-height: 1.7; }
+
+  /* RESPONSIVE */
+  @media(max-width: 1024px) {
+    .tents-grid { grid-template-columns: repeat(3, 1fr); }
+    .amenities-grid { grid-template-columns: repeat(2, 1fr); }
+    .policies-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media(max-width: 768px) {
+    nav { padding: 12px 20px; }
+    .nav-links { display: none; }
+    section { padding: 70px 24px; }
+    .about-grid, .mv-grid, .location-grid { grid-template-columns: 1fr; }
+    .tents-grid { grid-template-columns: repeat(2, 1fr); }
+    .form-grid { grid-template-columns: 1fr; }
+    .rates-table .rate-row { grid-template-columns: 1.5fr 1fr 1fr; }
+    .rates-table .rate-cell:last-child { display: none; }
+    .booking-container { padding: 30px 20px; }
+    .rates-info { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-logo">Traveler's <span>Rest Hub</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#tents">Our Igloos</a></li>
+    <li><a href="#rates">Rates</a></li>
+    <li><a href="#booking">Book</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="#booking" class="nav-book">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <svg class="hero-forest" viewBox="0 0 1440 300" preserveAspectRatio="none">
+    <path d="M0,300 L0,180 L60,120 L120,160 L180,80 L240,130 L300,50 L360,110 L420,60 L480,120 L540,40 L600,100 L660,30 L720,90 L780,20 L840,80 L900,35 L960,95 L1020,45 L1080,110 L1140,55 L1200,115 L1260,70 L1320,130 L1380,80 L1440,140 L1440,300 Z" fill="#2d5a3d"/>
+    <path d="M0,300 L0,220 L80,170 L160,200 L240,140 L320,175 L400,120 L480,160 L560,100 L640,150 L720,90 L800,145 L880,105 L960,160 L1040,110 L1120,165 L1200,120 L1280,175 L1360,135 L1440,180 L1440,300 Z" fill="#1a3a2a"/>
+  </svg>
+  <div class="hero-content">
+    <div class="hero-badge">✦ Luzon's First Igloo Glamping Hub ✦</div>
+    <h1 class="hero-title">Traveler's<br><em>Rest Hub</em></h1>
+    <p class="hero-tagline">"Where Every Stop Becomes an Unforgettable Escape"</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-primary">⛺ Book Now</a>
+      <a href="#tents" class="btn-outline">Check Availability</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ABOUT / UNIQUENESS -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div>
+      <div class="section-label">What Makes Us Different</div>
+      <h2 class="section-title">Luzon's Only <em>Igloo-Style</em><br>Glamping Experience</h2>
+      <p class="section-sub">Nestled in the natural beauty of Tanay, Rizal, Traveler's Rest Hub is the first and only igloo-style glamping accommodation in Luzon dedicated exclusively to short-term stays of 4–12 hours.</p>
+      <div class="about-features">
+        <div class="about-feature">
+          <div class="feature-icon">⛺</div>
+          <div class="feature-text">
+            <h4>Unique Igloo Design</h4>
+            <p>Instagram-worthy dome tents that create immersive connections with Tanay's stunning landscape — unlike anything else in the region.</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="feature-icon">⏱</div>
+          <div class="feature-text">
+            <h4>Flexible Short Stays</h4>
+            <p>Designed for on-the-go travelers, day-trippers, and riders. Choose 4, 6, 8, or 12-hour stays — daycation or nightcation.</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="feature-icon">🐾</div>
+          <div class="feature-text">
+            <h4>Pet-Friendly Retreat</h4>
+            <p>Bring your furry companions along! All 10 igloo units welcome pets so the whole family can enjoy the nature getaway.</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="feature-icon">🏔</div>
+          <div class="feature-text">
+            <h4>Nature at Your Doorstep</h4>
+            <p>Located near Cuyambay, Tanay, Rizal — one of Luzon's most scenic areas, minutes from popular hiking trails and nature spots.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="igloo-svg-wrap">
+        <!-- Illustrated Igloo Scene -->
+        <svg viewBox="0 0 500 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+          <!-- Sky gradient -->
+          <defs>
+            <radialGradient id="skyGlow" cx="50%" cy="30%">
+              <stop offset="0%" stop-color="#4a7c59" stop-opacity="0.6"/>
+              <stop offset="100%" stop-color="#0d2218" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="moonGlow" cx="50%" cy="50%">
+              <stop offset="0%" stop-color="#c9993a" stop-opacity="0.4"/>
+              <stop offset="100%" stop-color="#c9993a" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="500" height="380" fill="url(#skyGlow)"/>
+          <!-- Stars -->
+          <circle cx="80" cy="40" r="1.5" fill="#f5efe6" opacity="0.8"/>
+          <circle cx="150" cy="25" r="1" fill="#f5efe6" opacity="0.7"/>
+          <circle cx="220" cy="55" r="1.5" fill="#f5efe6" opacity="0.9"/>
+          <circle cx="320" cy="30" r="1" fill="#f5efe6" opacity="0.6"/>
+          <circle cx="400" cy="45" r="1.5" fill="#f5efe6" opacity="0.8"/>
+          <circle cx="450" cy="20" r="1" fill="#f5efe6" opacity="0.7"/>
+          <circle cx="60" cy="80" r="1" fill="#f5efe6" opacity="0.5"/>
+          <circle cx="480" cy="70" r="1.5" fill="#f5efe6" opacity="0.7"/>
+          <!-- Moon -->
+          <circle cx="420" cy="50" r="22" fill="url(#moonGlow)"/>
+          <circle cx="420" cy="50" r="14" fill="#e8d5b7" opacity="0.9"/>
+          <!-- Trees background -->
+          <polygon points="30,280 50,180 70,280" fill="#1a3a2a"/>
+          <polygon points="20,300 50,200 80,300" fill="#2d5a3d"/>
+          <polygon points="430,290 455,190 480,290" fill="#1a3a2a"/>
+          <polygon points="420,310 455,210 490,310" fill="#2d5a3d"/>
+          <polygon points="460,280 480,200 500,280" fill="#1e4030"/>
+          <!-- Ground -->
+          <ellipse cx="250" cy="340" rx="220" ry="40" fill="#1e4030" opacity="0.7"/>
+          <!-- IGLOO 1 (main, large) -->
+          <ellipse cx="175" cy="290" rx="115" ry="16" fill="#0d2218" opacity="0.6"/>
+          <path d="M60,280 Q60,160 175,160 Q290,160 290,280 Z" fill="#d4b896"/>
+          <path d="M60,280 Q60,160 175,160 Q290,160 290,280 Z" fill="url(#igloo1)" opacity="0.3"/>
+          <!-- Igloo stripes -->
+          <path d="M90,280 Q88,200 175,185 Q262,185 260,280" fill="none" stroke="#c9993a" stroke-width="1" opacity="0.4"/>
+          <path d="M118,280 Q115,190 175,178 Q235,190 232,280" fill="none" stroke="#c9993a" stroke-width="0.8" opacity="0.3"/>
+          <!-- Door -->
+          <path d="M152,280 Q152,250 175,250 Q198,250 198,280 Z" fill="#1c2720"/>
+          <rect x="164" y="265" width="22" height="15" rx="11" fill="#1c2720"/>
+          <!-- Window -->
+          <circle cx="220" cy="230" r="12" fill="#4a7c59" opacity="0.6"/>
+          <circle cx="220" cy="230" r="8" fill="#7fb3c8" opacity="0.5"/>
+          <!-- Light effect inside -->
+          <ellipse cx="175" cy="275" rx="30" ry="8" fill="#c9993a" opacity="0.25"/>
+          <!-- IGLOO 2 (smaller, right) -->
+          <ellipse cx="370" cy="310" rx="75" ry="11" fill="#0d2218" opacity="0.5"/>
+          <path d="M295,305 Q295,235 370,235 Q445,235 445,305 Z" fill="#c9a97a"/>
+          <path d="M315,305 Q314,253 370,248 Q426,253 425,305" fill="none" stroke="#c9993a" stroke-width="0.8" opacity="0.35"/>
+          <path d="M333,305 Q332,247 370,244 Q408,247 407,305" fill="none" stroke="#c9993a" stroke-width="0.6" opacity="0.25"/>
+          <path d="M352,305 Q351,242 370,241 Q389,242 388,305" fill="#1c2720"/>
+          <rect x="361" y="292" width="18" height="13" rx="9" fill="#1c2720"/>
+          <!-- Fairy lights string -->
+          <path d="M60,280 Q175,260 290,280" fill="none" stroke="#c9993a" stroke-width="1.5" opacity="0.5" stroke-dasharray="4,3"/>
+          <!-- Small fairy light dots -->
+          <circle cx="100" cy="272" r="2.5" fill="#f0c060" opacity="0.9"/>
+          <circle cx="140" cy="265" r="2.5" fill="#f0c060" opacity="0.8"/>
+          <circle cx="175" cy="263" r="2.5" fill="#f0c060" opacity="0.9"/>
+          <circle cx="215" cy="265" r="2.5" fill="#f0c060" opacity="0.8"/>
+          <circle cx="255" cy="272" r="2.5" fill="#f0c060" opacity="0.7"/>
+          <!-- Ground plants -->
+          <ellipse cx="250" cy="320" rx="200" ry="30" fill="#1a3a2a" opacity="0.8"/>
+          <!-- Wooden deck -->
+          <rect x="110" y="278" width="130" height="12" rx="2" fill="#6b4c2a" opacity="0.7"/>
+          <rect x="305" y="298" width="90" height="10" rx="2" fill="#6b4c2a" opacity="0.6"/>
+          <!-- Caption -->
+          <text x="250" y="365" text-anchor="middle" font-family="serif" font-size="12" fill="#c9993a" opacity="0.8">Brgy. Cuyambay, Tanay, Rizal</text>
+        </svg>
+        <div style="text-align:center; padding: 12px 0 0; font-family:'Josefin Sans',sans-serif; font-size:0.65rem; letter-spacing:3px; color:var(--gold); text-transform:uppercase;">10 Exclusive Igloo Units</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IGLOO TENTS -->
+<section class="tents" id="tents">
+  <div class="tents-header">
+    <div class="section-label">Our Accommodations</div>
+    <h2 class="section-title">10 Exclusive <em>Igloo Units</em></h2>
+    <p class="section-sub" style="margin:0 auto; text-align:center;">Each dome-shaped glamping tent is thoughtfully designed with identical premium facilities, comfortably accommodating up to 2 persons per unit.</p>
+  </div>
+  <div class="tents-grid">
+    <!-- Generate 10 tent cards -->
+    <div class="tent-card" onclick="openTentModal(1)">
+      <div class="tent-img">
+        <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+          <rect width="200" height="160" fill="#0d2218"/>
+          <ellipse cx="100" cy="130" rx="80" ry="12" fill="#1a3a2a" opacity="0.7"/>
+          <path d="M20,120 Q20,50 100,50 Q180,50 180,120 Z" fill="#d4b896"/>
+          <path d="M45,120 Q44,68 100,62 Q156,68 155,120" fill="none" stroke="#c9993a" stroke-width="1" opacity="0.4"/>
+          <path d="M80,120 Q79,58 100,56 Q121,58 120,120 Z" fill="#1c2720"/>
+          <rect x="89" y="105" width="22" height="15" rx="11" fill="#1c2720"/>
+          <circle cx="152" cy="88" r="9" fill="#7fb3c8" opacity="0.4"/>
+          <text x="100" y="148" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#c9993a">IGLOO 01</text>
+        </svg>
+      </div>
+      <div class="tent-status">Available</div>
+      <div class="tent-info">
+        <div class="tent-name">Igloo 01 – Sunrise</div>
+        <div class="tent-desc">East-facing dome with morning mountain views. 2 pax max.</div>
+      </div>
+    </div>
+    <div class="tent-card" onclick="openTentModal(2)">
+      <div class="tent-img">
+        <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+          <rect width="200" height="160" fill="#162a1e"/>
+          <ellipse cx="100" cy="130" rx="80" ry="12" fill="#1a3a2a" opacity="0.7"/>
+          <path d="M20,120 Q20,50 100,50 Q180,50 180,120 Z" fill="#c9a97a"/>
+          <path d="M45,120 Q44,68 100,62 Q156,68 155,120" fill="none" stroke="#c9993a" stroke-width="1" opacity="0.4"/>
+          <path d="M80,120 Q79,58 100,56 Q121,58 120,120 Z" fill="#1c2720"/>
+          <rect x="89" y="105" width="22" height="15" rx="11" fill="#1c2720"/>
+          <circle cx="148" cy="86" r="9" fill="#c9993a" opacity="0.3"/>
+          <text x="100" y="148" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#c9993a">IGLOO 02</text>
+        </svg>
+      </div>
+      <div class="tent-status">Available</div>
+      <div class="tent-info">
+        <div class="tent-name">Igloo 02 – Forest</div>
+        <div class="tent-desc">Surrounded by lush greenery. Perfect forest retreat. 2 pax max.</div>
+      </div>
+    </div>
+    <div class="tent-card" onclick="openTentModal(3)">
+      <div class="tent-img">
+        <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+          <rect width="200" height="160" fill="#0f1e15"/>
+          <ellipse cx="100" cy="130" rx="80" ry="12" fill="#1a3a2a" opacity="0.7"/>
+          <path d="M20,120 Q20,50 100,50 Q180,50 180,120 Z" fill="#b89a6a"/>
+          <path d="M45,120 Q44,68 100,62 Q156,68 155,120" fill="none" stroke="#c9993a" stroke-width="1" opacity="0.35"/>
+          <path d="M80,120 Q79,58 100,56 Q121,58 120,120 Z" fill="#1c2720"/>
+          <rect x="89" y="105" width="22" height="15" rx="11" fill="#1c2720"/>
+          <circle cx="50" cy="88" r="9" fill="#4a7c59" opacity="0.5"/>
+          <text x="100" y="148" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#c9993a">IGLOO 03</text>
+        </svg>
+      </div>
+      <div class="tent-status">Available</div>
+      <div class="tent-info">
+        <div class="tent-name">Igloo 03 – Twilight</div>
+        <div class="tent-desc">Ideal for nightcation under the stars. 2 pax max.</div>
+      </div>
+    </div>
+    <div class="tent-card" onclick="openTentModal(4)">
+      <div class="tent-img">
+        <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+          <rect width="200" height="160" fill="#101e16"/>
+          <ellipse cx="100" cy="130" rx="80" ry="12" fill="#2d5a3d" opacity="0.7"/>
+          <path d="M20,120 Q20,50 100,50 Q180,50 180,120 Z" fill="#d9bf99"/>
+          <path d="M45,120 Q44,68 100,62 Q156,68 155,120" fill="none" stroke="#c9993a" stroke-width="1" opacity="0.4"/>
+          <path d="M80,120 Q79,58 100,56 Q121,58 120,120 Z" fill="#1c2720"/>
+          <rect x="89" y="105" width="22" height="15" rx="11" fill="#1c2720"/>
+          <circle cx="150" cy="84" r="10" fill="#7fb3c8" opacity="0.35"/>
+          <text x="100" y="148" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#c9993a">IGLOO 04</text>
+        </svg>
+      </div>
+      <div class="tent-status">Available</div>
+      <div class="tent-info">
+        <div class="tent-name">Igloo 04 – Mist</div>
+        <div class="tent-desc">Nestled in cooler mountain air. Serene and private. 2 pax max.</div>
+      </div>
+    </div>
+    <div class="tent-card" onclick="openTentModal(5)">
+      <div class="tent-img">
+        <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+          <rect width="200" height="160" fill="#0d1f16"/>
+          <ellipse cx="100" cy="130" rx="80" ry="12" fill="#1e4030" opacity="0.7"/>
+          <path d="M20,120 Q20,50 100,50 Q180,50 180,120 Z" fill="#c8a870"/>
+          <path d="M45,120 Q44,68 100,62 Q156,68 155,120" fill="none" stroke="#c9993a" stroke-width="1" opacity="0.4"/>
+          <path d="M80,120 Q79,58 100,56 Q121,58 120,120 Z" fill="#1c2720"/>
+          <rect x="89" y="105" width="22" height="15" rx="11" fill="#1c2720"/>
+          <circle cx="50" cy="85" r="8" fill="#c9993a" opacity="0.3"/>
+          <text x="100" y="148" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#c9993a">IGLOO 05</text>
+        </svg>
+      </div>
+      <div class="tent-status">Available</div>
+      <div class="tent-info">
+        <div class="tent-name">Igloo 05 – Ember</div>
+        <div class="tent-desc">Warm amber tones and cozy evening ambiance. 2 pax max.</div>
+      </div>
+    </div>
+    <div class="tent-card" onclick="openTentModal(6)">
+      <div class="tent-img">
+        <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+          <rect width="200" height="160" fill="#0e1d14"/>
+          <ellipse cx="100" cy="130" rx="80" ry="12" fill="#2d5a3d" opacity="0.6"/>
+          <path d="M20,120 Q20,50 100,50 Q180,50 180,120 Z" fill="#ddc9a2"/>
+          <path d="M45,120 Q44,68 100,62 Q156,68 155,120" fill="none" stroke="#c9993a" stroke-width="1" opacity="0.4"/>
+          <path d="M80,120 Q79,58 100,56 Q121,58 120,120 Z" fill="#1c2720"/>
+          <rect x="89" y="105" width="22" height="15" rx="11" fill="#1c2720"/>
+          <circle cx="148" cy="87" r="9" fill="#6fcf97" opacity="0.3"/>
+          <text x="100" y="148" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#c9993a">IGLOO 06</text>
+        </svg>
+      </div>
+      <div class="tent-status">Available</div>
+      <div class="tent-info">
+        <div class="tent-name">Igloo 06 – Jade</div>
+        <div class="tent-desc">Lush green surroundings. Best for nature lovers. 2 pax max.</div>
+      </div>
+    </div>
+    <div class="tent-card" onclick="openTentModal(7)">
+      <div class="tent-img">
+        <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+          <rect width="200" height="160" fill="#11201a"/>
+          <ellipse cx="100" cy="130" rx="80" ry="12" fill="#1e4030" opacity="0.7"/>
+          <path d="M20,120 Q20,50 100,50 Q180,50 180,120 Z" fill="#c0a060"/>
+          <path d="M45,120 Q44,68 100,62 Q156,68 155,120" fill="none" stroke="#c9993a" stroke-width="1" opacity="0.4"/>
+          <path d="M80,120 Q79,58 100,56 Q121,58 120,120 Z" fill="#1c2720"/>
+          <rect x="89" y="105" width="22" height="15" rx="11" fill="#1c2720"/>
+          <circle cx="50" cy="87" r="9" fill="#7fb3c8" opacity="0.4"/>
+          <text x="100" y="148" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#c9993a">IGLOO 07</text>
+        </svg>
+      </div>
+      <div class="tent-status">Available</div>
+      <div class="tent-info">
+        <div class="tent-name">Igloo 07 – Aurora</div>
+        <div class="tent-desc">Open views of the mountain sky. Stunning at dawn. 2 pax max.</div>
+      </div>
+    </div>
+    <div class="tent-card" onclick="openTentModal(8)">
+      <div class="tent-img">
+        <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+          <rect width="200" height="160" fill="#0c1a12"/>
+          <ellipse cx="100" cy="130" rx="80" ry="12" fill="#2d5a3d" opacity="0.6"/>
+          <path d="M20,120 Q20,50 100,50 Q180,50 180,120 Z" fill="#cdb88a"/>
+          <path d="M45,120 Q44,68 100,62 Q156,68 155,120" fill="none" stroke="#c9993a" stroke-width="1" opacity="0.4"/>
+          <path d="M80,120 Q79,58 100,56 Q121,58 120,120 Z" fill="#1c2720"/>
+          <rect x="89" y="105" width="22" height="15" rx="11" fill="#1c2720"/>
+          <circle cx="150" cy="85" r="9" fill="#e8d5b7" opacity="0.3"/>
+          <text x="100" y="148" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#c9993a">IGLOO 08</text>
+        </svg>
+      </div>
+      <div class="tent-status">Available</div>
+      <div class="tent-info">
+        <div class="tent-name">Igloo 08 – Lunar</div>
+        <div class="tent-desc">Perfect nightcation with clear sky views. 2 pax max.</div>
+      </div>
+    </div>
+    <div class="tent-card" onclick="openTentModal(9)">
+      <div class="tent-img">
+        <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+          <rect width="200" height="160" fill="#0f211a"/>
+          <ellipse cx="100" cy="130" rx="80" ry="12" fill="#1a3a2a" opacity="0.7"/>
+          <path d="M20,120 Q20,50 100,50 Q180,50 180,120 Z" fill="#d6c094"/>
+          <path d="M45,120 Q44,68 100,62 Q156,68 155,120" fill="none" stroke="#c9993a" stroke-width="1" opacity="0.4"/>
+          <path d="M80,120 Q79,58 100,56 Q121,58 120,120 Z" fill="#1c2720"/>
+          <rect x="89" y="105" width="22" height="15" rx="11" fill="#1c2720"/>
+          <circle cx="48" cy="86" r="9" fill="#c9993a" opacity="0.35"/>
+          <text x="100" y="148" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#c9993a">IGLOO 09</text>
+        </svg>
+      </div>
+      <div class="tent-status">Available</div>
+      <div class="tent-info">
+        <div class="tent-name">Igloo 09 – Sunset</div>
+        <div class="tent-desc">Golden hour views from the western slope. 2 pax max.</div>
+      </div>
+    </div>
+    <div class="tent-card" onclick="openTentModal(10)">
+      <div class="tent-img">
+        <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+          <rect width="200" height="160" fill="#0e1e15"/>
+          <ellipse cx="100" cy="130" rx="80" ry="12" fill="#2d5a3d" opacity="0.7"/>
+          <path d="M20,120 Q20,50 100,50 Q180,50 180,120 Z" fill="#e0caaa"/>
+          <path d="M45,120 Q44,68 100,62 Q156,68 155,120" fill="none" stroke="#c9993a" stroke-width="1" opacity="0.4"/>
+          <path d="M80,120 Q79,58 100,56 Q121,58 120,120 Z" fill="#1c2720"/>
+          <rect x="89" y="105" width="22" height="15" rx="11" fill="#1c2720"/>
+          <circle cx="150" cy="86" r="9" fill="#6fcf97" opacity="0.4"/>
+          <text x="100" y="148" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#c9993a">IGLOO 10</text>
+        </svg>
+      </div>
+      <div class="tent-status">Available</div>
+      <div class="tent-info">
+        <div class="tent-name">Igloo 10 – Canopy</div>
+        <div class="tent-desc">Shaded by trees, ultimate privacy and calm. 2 pax max.</div>
+      </div>
+    </div>
+  </div>
+  <p style="text-align:center; font-family:'Josefin Sans',sans-serif; font-size:0.72rem; letter-spacing:2px; color:var(--sage);">Click any igloo to view details & amenities</p>
+</section>
+
+<!-- AMENITIES -->
+<section class="amenities" id="amenities">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-label">Included in Every Unit</div>
+    <h2 class="section-title">Premium <em>Facilities & Amenities</em></h2>
+    <p class="section-sub">Every one of our 10 igloo units comes fully equipped with the same premium amenities for your ultimate comfort and convenience.</p>
+    <div class="amenities-grid">
+      <div class="amenity-card">
+        <div class="amenity-icon">🛏</div>
+        <h4>Full Bed</h4>
+        <p>Comfortable queen-size bed with premium linens, pillows, and fresh bedding for up to 2 guests.</p>
+      </div>
+      <div class="amenity-card">
+        <div class="amenity-icon">🍳</div>
+        <h4>Kitchenette</h4>
+        <p>Mini kitchenette with electric kettle, microwave, basic cookware, and utensils. Perfect for quick snacks and drinks.</p>
+      </div>
+      <div class="amenity-card">
+        <div class="amenity-icon">🚿</div>
+        <h4>Toiletries</h4>
+        <p>Complete toiletry kit including shampoo, soap, toothbrush set, and fresh towels provided upon check-in.</p>
+      </div>
+      <div class="amenity-card">
+        <div class="amenity-icon">📶</div>
+        <h4>High-Speed WiFi</h4>
+        <p>Complimentary high-speed WiFi access throughout your stay — ideal for remote workers and digital nomads.</p>
+      </div>
+      <div class="amenity-card">
+        <div class="amenity-icon">📺</div>
+        <h4>Entertainment</h4>
+        <p>Smart TV with streaming access and Bluetooth speaker for your in-unit entertainment needs.</p>
+      </div>
+      <div class="amenity-card">
+        <div class="amenity-icon">🔌</div>
+        <h4>Charging Stations</h4>
+        <p>Secure device charging stations with locker storage — charge all your gadgets with peace of mind.</p>
+      </div>
+      <div class="amenity-card">
+        <div class="amenity-icon">❄️</div>
+        <h4>Air Conditioning</h4>
+        <p>Individual climate control in each unit ensures a comfortable temperature regardless of the weather outside.</p>
+      </div>
+      <div class="amenity-card">
+        <div class="amenity-icon">🐾</div>
+        <h4>Pet-Friendly</h4>
+        <p>All units welcome your pets! Pet amenities and pet-safe outdoor area available at no additional charge.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RATES -->
+<section class="rates" id="rates">
+  <div class="rates-header">
+    <div class="section-label">Pricing</div>
+    <h2 class="section-title">Flexible <em>Stay Rates</em></h2>
+    <p class="section-sub" style="margin:0 auto; text-align:center;">Choose your preferred duration — daycation or nightcation, weekday or weekend. All rates are per unit for up to 2 persons.</p>
+  </div>
+
+  <div class="rates-table">
+    <div class="rate-row header">
+      <div class="rate-cell">Stay Package</div>
+      <div class="rate-cell" style="text-align:center;">Duration</div>
+      <div class="rate-cell" style="text-align:center;">Off-Peak</div>
+      <div class="rate-cell" style="text-align:center;">Peak Rate</div>
+    </div>
+    <div class="rate-row">
+      <div class="rate-cell label">☀️ Daycation – Short</div>
+      <div class="rate-cell price" style="color:var(--mist); font-size:0.9rem;">4 Hours</div>
+      <div class="rate-cell price">₱500</div>
+      <div class="rate-cell price">₱650</div>
+    </div>
+    <div class="rate-row">
+      <div class="rate-cell label">☀️ Daycation – Standard</div>
+      <div class="rate-cell price" style="color:var(--mist); font-size:0.9rem;">6 Hours</div>
+      <div class="rate-cell price">₱700</div>
+      <div class="rate-cell price">₱900</div>
+    </div>
+    <div class="rate-row">
+      <div class="rate-cell label">⭐ Daycation – Extended</div>
+      <div class="rate-cell price" style="color:var(--mist); font-size:0.9rem;">8 Hours</div>
+      <div class="rate-cell price">₱900</div>
+      <div class="rate-cell price">₱1,100</div>
+    </div>
+    <div class="rate-row">
+      <div class="rate-cell label">🌙 Nightcation – Full</div>
+      <div class="rate-cell price" style="color:var(--mist); font-size:0.9rem;">12 Hours</div>
+      <div class="rate-cell price">₱1,200</div>
+      <div class="rate-cell price">₱1,500</div>
+    </div>
+  </div>
+  <p class="rate-note">✦ All rates are per igloo unit, maximum 2 persons ✦ Peak rates apply on weekends (Fri–Sun) & Philippine holidays ✦</p>
+  <p class="rate-note" style="margin-top:6px;">✦ 10% discount on 8-hour bundled bookings ✦ Weekday off-peak promos available</p>
+
+  <div class="rates-info">
+    <div class="rates-info-card">
+      <h4>⏰ Check-in / Check-out</h4>
+      <p><strong style="color:var(--cream);">Flexible timing</strong> — you choose your start time and your stay duration counts from there.<br><br>
+      Available 24/7 · Day or Night</p>
+    </div>
+    <div class="rates-info-card">
+      <h4>📅 Peak vs Off-Peak</h4>
+      <p><strong style="color:var(--cream);">Off-Peak:</strong> Monday to Thursday<br>
+      <strong style="color:var(--cream);">Peak:</strong> Friday to Sunday & All Philippine Public Holidays<br><br>Advance booking recommended for weekends.</p>
+    </div>
+    <div class="rates-info-card">
+      <h4>💸 Refund Policy</h4>
+      <p>Full refund available if cancellation is made <strong style="color:var(--cream);">at least 2 days (48 hours)</strong> before your booked daycation or nightcation date.<br><br>No refund for same-day cancellations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING FORM -->
+<section class="booking" id="booking">
+  <div class="booking-header">
+    <div class="section-label">Reservations</div>
+    <h2 class="section-title">Book Your <em>Igloo Escape</em></h2>
+    <p class="section-sub" style="margin:0 auto; text-align:center;">Complete the form below to reserve your igloo unit. We'll confirm your booking within 24 hours via email or phone.</p>
+  </div>
+
+  <div class="booking-container" id="bookingForm">
+    <div id="formContent">
+      <div class="form-grid">
+        <div class="form-section-title">Guest Information</div>
+        <div class="form-group">
+          <label>First Name *</label>
+          <input type="text" id="firstName" placeholder="Enter your first name" required/>
+        </div>
+        <div class="form-group">
+          <label>Last Name *</label>
+          <input type="text" id="lastName" placeholder="Enter your last name" required/>
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" id="email" placeholder="your@email.com" required/>
+        </div>
+        <div class="form-group">
+          <label>Mobile Number *</label>
+          <input type="tel" id="phone" placeholder="+63 9XX XXX XXXX" required/>
+        </div>
+        <div class="form-group">
+          <label>Number of Guests</label>
+          <select id="guests">
+            <option value="1">1 Person</option>
+            <option value="2" selected>2 Persons (Maximum per unit)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Will you bring a pet?</label>
+          <select id="pet">
+            <option value="no">No</option>
+            <option value="yes">Yes – Pet-Friendly Unit</option>
+          </select>
+        </div>
+        <hr class="form-divider"/>
+        <div class="form-section-title">Booking Details</div>
+        <div class="form-group">
+          <label>Preferred Igloo Unit *</label>
+          <select id="igloo" onchange="calculateRate()">
+            <option value="">— Select Unit —</option>
+            <option>Igloo 01 – Sunrise</option>
+            <option>Igloo 02 – Forest</option>
+            <option>Igloo 03 – Twilight</option>
+            <option>Igloo 04 – Mist</option>
+            <option>Igloo 05 – Ember</option>
+            <option>Igloo 06 – Jade</option>
+            <option>Igloo 07 – Aurora</option>
+            <option>Igloo 08 – Lunar</option>
+            <option>Igloo 09 – Sunset</option>
+            <option>Igloo 10 – Canopy</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Stay Type *</label>
+          <select id="stayType" onchange="calculateRate()">
+            <option value="">— Select Stay —</option>
+            <option value="day4">☀️ Daycation – 4 Hours</option>
+            <option value="day6">☀️ Daycation – 6 Hours</option>
+            <option value="day8">⭐ Daycation – 8 Hours</option>
+            <option value="night12">🌙 Nightcation – 12 Hours</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Date *</label>
+          <input type="date" id="stayDate" onchange="calculateRate()" required/>
+        </div>
+        <div class="form-group">
+          <label>Preferred Check-in Time *</label>
+          <input type="time" id="checkInTime" value="09:00"/>
+        </div>
+        <div class="form-group full">
+          <label>Special Requests (optional)</label>
+          <textarea id="requests" rows="3" placeholder="Any special requests, dietary preferences, accessibility needs..."></textarea>
+        </div>
+        <div class="booking-summary" id="bookingSummary">
+          <h4>📋 Booking Summary</h4>
+          <div class="summary-row"><span>Unit</span><span id="sumUnit">—</span></div>
+          <div class="summary-row"><span>Stay Type</span><span id="sumStay">—</span></div>
+          <div class="summary-row"><span>Date</span><span id="sumDate">—</span></div>
+          <div class="summary-row"><span>Rate Type</span><span id="sumRateType">—</span></div>
+          <div class="summary-total"><span>Total Amount</span><span id="sumTotal" style="color:var(--gold);">—</span></div>
+        </div>
+        <div class="form-submit">
+          <button class="btn-submit" onclick="submitBooking()">⛺ Confirm Reservation</button>
+        </div>
+        <div class="refund-note">🔄 Free cancellation up to 48 hours before your stay date · 📧 Confirmation sent to your email</div>
+      </div>
+    </div>
+    <div class="success-msg" id="successMsg">
+      <div class="checkmark">✅</div>
+      <h3>Reservation Submitted!</h3>
+      <p>Thank you for choosing Traveler's Rest Hub.<br>
+      We'll confirm your booking within <strong>24 hours</strong> via email or phone.<br><br>
+      For inquiries, contact us:<br>
+      📞 <strong>09123456789</strong><br>
+      📧 <strong>travelersresthub@gmail.com</strong></p>
+      <br>
+      <button class="btn-primary" onclick="resetForm()" style="margin-top:10px;">Make Another Booking</button>
+    </div>
+  </div>
+</section>
+
+<!-- POLICIES STRIP -->
+<div class="policies-strip">
+  <div class="policies-grid">
+    <div class="policy-item">
+      <div class="policy-icon">🕐</div>
+      <h4>Flexible Check-in</h4>
+      <p>Choose your own start time, 24 hours a day, 7 days a week. Your stay duration begins from your chosen check-in time.</p>
+    </div>
+    <div class="policy-item">
+      <div class="policy-icon">💳</div>
+      <h4>Payment Methods</h4>
+      <p>GCash, Maya, bank transfer, and cash accepted. Full payment upon arrival or upon booking confirmation.</p>
+    </div>
+    <div class="policy-item">
+      <div class="policy-icon">🔄</div>
+      <h4>Refund Policy</h4>
+      <p>Full refund for cancellations made at least 48 hours (2 days) before your reserved date. No same-day refunds.</p>
+    </div>
+    <div class="policy-item">
+      <div class="policy-icon">📍</div>
+      <h4>House Rules</h4>
+      <p>No smoking inside units. Quiet hours 10 PM – 6 AM. Guests are responsible for any damage to the unit.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MISSION & VISION -->
+<section class="mission" id="about-us">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-label">Our Purpose</div>
+    <h2 class="section-title">Mission & <em>Vision</em></h2>
+  </div>
+  <div class="mv-grid">
+    <div class="mv-card m" data-label="M">
+      <div class="mv-label">Our Mission</div>
+      <h3>Comfort in Every Short Stop</h3>
+      <p>We are dedicated to delivering flexible, comfortable, and secure short-term stays for excursionists, day trippers, riders, and travelers. With our unique igloo-shaped glamping tents and essential amenities provided, we seek to make short stops into enjoyable mini-retreats to stimulate travelers and improve their travel experiences.</p>
+    </div>
+    <div class="mv-card v" data-label="V">
+      <div class="mv-label">Our Vision</div>
+      <h3>The Landmark of Short-Stay Travel</h3>
+      <p>To be the most trusted and most sought-after short-term rest accommodation in Luzon, located in the midst of nature's beauty in Tanay, Rizal, pioneering the establishment of a new standard of travel convenience wherein nature-inspired comfort and function are blended together in perfect harmony, and every stop in our igloo-style glamping hub will be an unforgettable experience.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location" id="location">
+  <div class="location-grid">
+    <div>
+      <div class="section-label">Find Us</div>
+      <h2 class="section-title">Our <em>Location</em></h2>
+      <div class="location-info">
+        <div class="info-block">
+          <h4>📍 Address</h4>
+          <p>Brgy. Cuyambay, Tanay, Rizal, Philippines<br>Near popular hiking trails and nature spots<br>Accessible from Metro Manila (~60–90 min drive)</p>
+        </div>
+        <div class="info-block">
+          <h4>📞 Contact Us</h4>
+          <p>
+            Mobile: <a href="tel:09123456789">09123456789</a><br>
+            Email: <a href="mailto:travelersresthub@gmail.com">travelersresthub@gmail.com</a><br>
+            Facebook: <a href="#">Traveler's Rest Hub</a><br>
+            Instagram / TikTok: <a href="#">@travelersresthub</a>
+          </p>
+        </div>
+        <div class="info-block">
+          <h4>🕐 Operating Hours</h4>
+          <p>Open 24 hours, 7 days a week<br>
+          Check-in: Flexible (you choose your time)<br>
+          Reservations: Available online anytime</p>
+        </div>
+        <div class="info-block">
+          <h4>🚗 Getting Here</h4>
+          <p>From Manila: Take EDSA to Ortigas Ave. Extension → Circumferential Road → Tanay, Rizal. Follow road signs to Cuyambay.<br><br>Jeepney and UV Express also available from Antipolo / Taytay terminals.</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="map-placeholder">
+        <svg viewBox="0 0 400 350" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+          <rect width="400" height="350" fill="#0d2218"/>
+          <!-- Grid lines -->
+          <line x1="0" y1="87.5" x2="400" y2="87.5" stroke="#1e4030" stroke-width="0.5"/>
+          <line x1="0" y1="175" x2="400" y2="175" stroke="#1e4030" stroke-width="0.5"/>
+          <line x1="0" y1="262.5" x2="400" y2="262.5" stroke="#1e4030" stroke-width="0.5"/>
+          <line x1="100" y1="0" x2="100" y2="350" stroke="#1e4030" stroke-width="0.5"/>
+          <line x1="200" y1="0" x2="200" y2="350" stroke="#1e4030" stroke-width="0.5"/>
+          <line x1="300" y1="0" x2="300" y2="350" stroke="#1e4030" stroke-width="0.5"/>
+          <!-- Roads -->
+          <path d="M50,175 Q150,160 200,175 Q250,190 350,170" fill="none" stroke="#2d5a3d" stroke-width="6"/>
+          <path d="M50,175 Q150,160 200,175 Q250,190 350,170" fill="none" stroke="#3a7a50" stroke-width="2"/>
+          <path d="M200,50 Q195,120 200,175 Q205,230 200,300" fill="none" stroke="#2d5a3d" stroke-width="4"/>
+          <path d="M200,50 Q195,120 200,175 Q205,230 200,300" fill="none" stroke="#3a7a50" stroke-width="1.5"/>
+          <!-- Nature areas -->
+          <circle cx="280" cy="100" r="40" fill="#162a1e" opacity="0.7"/>
+          <circle cx="120" cy="260" r="30" fill="#162a1e" opacity="0.6"/>
+          <!-- Location pin -->
+          <circle cx="200" cy="175" r="18" fill="#c9993a" opacity="0.3"/>
+          <circle cx="200" cy="175" r="10" fill="#c9993a"/>
+          <circle cx="200" cy="175" r="5" fill="#f5efe6"/>
+          <!-- Labels -->
+          <text x="200" y="230" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#c9993a" font-weight="bold">Traveler's Rest Hub</text>
+          <text x="200" y="245" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#7a9e7e">Brgy. Cuyambay, Tanay, Rizal</text>
+          <text x="290" y="95" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#4a7c59">Nature Park</text>
+          <text x="120" y="258" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#4a7c59">Hiking Trail</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Traveler's Rest Hub</div>
+      <p>Luzon's first and only igloo-style glamping accommodation dedicated exclusively to short-term stays. Where every stop becomes an unforgettable escape.</p>
+      <br>
+      <p style="font-size:0.82rem;">📍 Brgy. Cuyambay, Tanay, Rizal, Philippines</p>
+    </div>
+    <div class="footer-col">
+      <h5>Navigate</h5>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#tents">Our Igloos</a></li>
+        <li><a href="#amenities">Amenities</a></li>
+        <li><a href="#rates">Rates</a></li>
+        <li><a href="#booking">Book Now</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Policies</h5>
+      <ul>
+        <li><a href="#rates">Refund Policy</a></li>
+        <li><a href="#rates">Peak / Off-Peak</a></li>
+        <li><a href="#rates">Check-in Times</a></li>
+        <li><a href="#">House Rules</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="tel:09123456789">📞 09123456789</a></li>
+        <li><a href="mailto:travelersresthub@gmail.com">✉️ travelersresthub@gmail.com</a></li>
+        <li><a href="#">📘 Facebook</a></li>
+        <li><a href="#">📸 Instagram</a></li>
+        <li><a href="#">🎵 TikTok</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Traveler's Rest Hub. All rights reserved. | Registered Corporation, SEC Philippines</p>
+    <p style="font-size:0.8rem; color:var(--sage);">Designed with 💚 for every traveler</p>
+  </div>
+</footer>
+
+<!-- TENT DETAIL MODAL -->
+<div class="modal-overlay" id="tentModal" onclick="closeTentModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeTentModal()">✕</button>
+    <div class="modal-tent-num" id="modalTentNum">Igloo Unit</div>
+    <h3 id="modalTentName">Tent Name</h3>
+    <p id="modalTentDesc" style="color:var(--mist); margin-bottom:20px; font-size:1rem; line-height:1.6;"></p>
+    <div class="modal-cap">🏠 Capacity: <strong>Maximum 2 Persons</strong> · 🐾 Pet-Friendly</div>
+    <div class="modal-amenities">
+      <div class="modal-amenity">Full Queen Bed</div>
+      <div class="modal-amenity">Kitchenette</div>
+      <div class="modal-amenity">Toiletries Kit</div>
+      <div class="modal-amenity">High-Speed WiFi</div>
+      <div class="modal-amenity">Smart TV</div>
+      <div class="modal-amenity">Charging Station</div>
+      <div class="modal-amenity">Air Conditioning</div>
+      <div class="modal-amenity">Private Entrance</div>
+      <div class="modal-amenity">Bluetooth Speaker</div>
+      <div class="modal-amenity">Secure Lockers</div>
+    </div>
+    <a href="#booking" class="btn-primary" style="width:100%; text-align:center; display:block;" onclick="closeTentModal()">Book This Igloo</a>
+  </div>
+</div>
+
+<script>
+  const tents = [
+    { name: "Igloo 01 – Sunrise", desc: "An east-facing igloo dome that greets you with warm morning mountain views. Perfect for daycation guests who love to start fresh. The natural light filtering through Tanay's hillside makes this unit magical in the morning hours." },
+    { name: "Igloo 02 – Forest", desc: "Surrounded by lush tropical greenery, this unit offers the most immersive nature experience. You'll wake up to the sounds of birds and rustling leaves, feeling completely one with the forest." },
+    { name: "Igloo 03 – Twilight", desc: "Designed for nightcation stays, this dome faces the open sky and is perfectly positioned for stargazing. The soft ambient lighting creates a romantic and serene atmosphere after sunset." },
+    { name: "Igloo 04 – Mist", desc: "Located at the higher end of the property, this unit benefits from cooler mountain air and occasional morning mist drifting through the Tanay hillside. A truly serene retreat." },
+    { name: "Igloo 05 – Ember", desc: "Warm amber tones dominate this cozy unit. Its lighting scheme and warm interior design create a firelit atmosphere perfect for couples or solo travelers seeking comfort after a long journey." },
+    { name: "Igloo 06 – Jade", desc: "Nestled among the most densely vegetated corner of the property, Jade is the nature lover's paradise. Surrounded by tropical plants, it offers the ultimate green escape just minutes from the road." },
+    { name: "Igloo 07 – Aurora", desc: "Open sky views and strategic positioning make this the best unit for catching the colors of dawn and dusk. Riders and excursionists who arrive at golden hour will love this dome." },
+    { name: "Igloo 08 – Lunar", desc: "A nightcation specialist with unobstructed night sky views. The transparent dome section allows you to watch the stars from bed — a truly unforgettable experience in Tanay." },
+    { name: "Igloo 09 – Sunset", desc: "West-facing and perfectly positioned on the slope, Sunset offers some of the most dramatic golden hour views in the property. Arrive in the afternoon and watch the sky transform." },
+    { name: "Igloo 10 – Canopy", desc: "Shaded by a natural tree canopy, this is the most private and tranquil unit on the property. Its natural shade keeps it cooler during the day, ideal for long daycation stays." }
+  ];
+
+  function openTentModal(num) {
+    const tent = tents[num - 1];
+    document.getElementById('modalTentNum').textContent = `Igloo Unit ${String(num).padStart(2,'0')}`;
+    document.getElementById('modalTentName').textContent = tent.name;
+    document.getElementById('modalTentDesc').textContent = tent.desc;
+    document.getElementById('tentModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    // Also set the igloo select
+    const select = document.getElementById('igloo');
+    select.value = tent.name;
+  }
+
+  function closeTentModal(e) {
+    if (!e || e.target === document.getElementById('tentModal') || e.target.classList.contains('modal-close')) {
+      document.getElementById('tentModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+
+  const rates = {
+    day4: { label: '☀️ Daycation – 4 Hours', offpeak: 500, peak: 650 },
+    day6: { label: '☀️ Daycation – 6 Hours', offpeak: 700, peak: 900 },
+    day8: { label: '⭐ Daycation – 8 Hours', offpeak: 900, peak: 1100 },
+    night12: { label: '🌙 Nightcation – 12 Hours', offpeak: 1200, peak: 1500 },
+  };
+
+  function isPeak(dateStr) {
+    if (!dateStr) return false;
+    const d = new Date(dateStr);
+    const day = d.getDay();
+    return day === 0 || day === 5 || day === 6; // Sun, Fri, Sat
+  }
+
+  function calculateRate() {
+    const igloo = document.getElementById('igloo').value;
+    const stayType = document.getElementById('stayType').value;
+    const date = document.getElementById('stayDate').value;
+    const summary = document.getElementById('bookingSummary');
+
+    if (igloo && stayType && date) {
+      const r = rates[stayType];
+      const peak = isPeak(date);
+      const price = peak ? r.peak : r.offpeak;
+      const rateType = peak ? '🔥 Peak (Weekend/Holiday)' : '🌿 Off-Peak (Weekday)';
+      const dateObj = new Date(date);
+      const formatted = dateObj.toLocaleDateString('en-PH', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+      document.getElementById('sumUnit').textContent = igloo;
+      document.getElementById('sumStay').textContent = r.label;
+      document.getElementById('sumDate').textContent = formatted;
+      document.getElementById('sumRateType').textContent = rateType;
+      document.getElementById('sumTotal').textContent = `₱${price.toLocaleString()}.00`;
+      summary.style.display = 'block';
+    }
+  }
+
+  function submitBooking() {
+    const required = ['firstName','lastName','email','phone','igloo','stayType','stayDate'];
+    let valid = true;
+    required.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el.value) {
+        el.style.borderColor = '#eb5757';
+        valid = false;
+      } else {
+        el.style.borderColor = 'rgba(122,158,126,0.3)';
+      }
+    });
+    if (!valid) { alert('Please fill in all required fields.'); return; }
+    document.getElementById('formContent').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  }
+
+  function resetForm() {
+    document.getElementById('formContent').style.display = 'block';
+    document.getElementById('successMsg').style.display = 'none';
+    document.getElementById('bookingSummary').style.display = 'none';
+    ['firstName','lastName','email','phone','igloo','stayType','stayDate','requests'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+  }
+
+  // Set min date for booking to today
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('stayDate').min = today;
+
+  // Smooth nav scroll highlight
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    const pos = window.scrollY + 80;
+    document.querySelectorAll('section[id], .booking[id]').forEach(s => {
+      if (pos >= s.offsetTop && pos < s.offsetTop + s.offsetHeight) {
+        navLinks.forEach(l => l.style.color = '');
+        const active = document.querySelector(`.nav-links a[href="#${s.id}"]`);
+        if (active && !active.classList.contains('nav-book')) active.style.color = 'var(--gold)';
+      }
+    });
+  });
+</script>
+</body>
+</html>
